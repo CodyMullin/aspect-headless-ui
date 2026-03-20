@@ -1,0 +1,15 @@
+{
+  "name": "@aspect-ui/angular",
+  "version": "0.0.1",
+  "description": "Headless UI components for Angular — directive-based, unstyled, accessible",
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/core": ">=20.0.0",
+    "@angular/common": ">=20.0.0",
+    "@angular/forms": ">=20.0.0",
+    "@angular/cdk": ">=20.0.0",
+    "@floating-ui/dom": ">=1.6.0",
+    "rxjs": ">=7.0.0"
+  },
+  "sideEffects": false
+}

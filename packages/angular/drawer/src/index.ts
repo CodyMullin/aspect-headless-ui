@@ -1,0 +1,12 @@
+export { AspectDrawerRoot } from './directives/drawer-root.directive';
+export { AspectDrawerTrigger } from './directives/drawer-trigger.directive';
+export { AspectDrawerPortal } from './directives/drawer-portal.directive';
+export { AspectDrawerOverlay } from './directives/drawer-overlay.directive';
+export { AspectDrawerContent } from './directives/drawer-content.directive';
+export { AspectDrawerTitle } from './directives/drawer-title.directive';
+export { AspectDrawerDescription } from './directives/drawer-description.directive';
+export { AspectDrawerClose } from './directives/drawer-close.directive';
+export { DRAWER_CONTEXT, type DrawerContext, type DrawerSide } from './models/drawer-context';
+export { DrawerService, DRAWER_DATA } from './services/drawer.service';
+export { DrawerRef, DRAWER_REF } from './models/drawer-ref';
+export { type DrawerConfig } from './models/drawer-config';

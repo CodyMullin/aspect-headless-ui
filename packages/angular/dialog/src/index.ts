@@ -1,0 +1,12 @@
+export { AspectDialogRoot } from './directives/dialog-root.directive';
+export { AspectDialogTrigger } from './directives/dialog-trigger.directive';
+export { AspectDialogPortal } from './directives/dialog-portal.directive';
+export { AspectDialogOverlay } from './directives/dialog-overlay.directive';
+export { AspectDialogContent } from './directives/dialog-content.directive';
+export { AspectDialogTitle } from './directives/dialog-title.directive';
+export { AspectDialogDescription } from './directives/dialog-description.directive';
+export { AspectDialogClose } from './directives/dialog-close.directive';
+export { DIALOG_CONTEXT, type DialogContext } from './models/dialog-context';
+export { DialogService, DIALOG_DATA } from './services/dialog.service';
+export { DialogRef, DIALOG_REF } from './models/dialog-ref';
+export { type DialogConfig } from './models/dialog-config';

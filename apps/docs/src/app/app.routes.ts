@@ -1,0 +1,25 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'avatar', pathMatch: 'full' },
+  { path: 'avatar', loadComponent: () => import('./pages/avatar/avatar-page.component') },
+  { path: 'banner', loadComponent: () => import('./pages/banner/banner-page.component') },
+  { path: 'button', loadComponent: () => import('./pages/button/button-page.component') },
+  { path: 'toggle', loadComponent: () => import('./pages/toggle/toggle-page.component') },
+  { path: 'checkbox', loadComponent: () => import('./pages/checkbox/checkbox-page.component') },
+  { path: 'switch', loadComponent: () => import('./pages/switch/switch-page.component') },
+  { path: 'radio-group', loadComponent: () => import('./pages/radio-group/radio-group-page.component') },
+  { path: 'form-field', loadComponent: () => import('./pages/form-field/form-field-page.component') },
+  { path: 'select', loadComponent: () => import('./pages/select/select-page.component') },
+  { path: 'dialog', loadComponent: () => import('./pages/dialog/dialog-page.component') },
+  { path: 'drawer', loadComponent: () => import('./pages/drawer/drawer-page.component') },
+  { path: 'tooltip', loadComponent: () => import('./pages/tooltip/tooltip-page.component') },
+  { path: 'separator', loadComponent: () => import('./pages/separator/separator-page.component') },
+  { path: 'slider', loadComponent: () => import('./pages/slider/slider-page.component') },
+  { path: 'alert-dialog', loadComponent: () => import('./pages/alert-dialog/alert-dialog-page.component') },
+  { path: 'popover', loadComponent: () => import('./pages/popover/popover-page.component') },
+  { path: 'color-picker', loadComponent: () => import('./pages/color-picker/color-picker-page.component') },
+  { path: 'menu', loadComponent: () => import('./pages/menu/menu-page.component') },
+  { path: 'meter', loadComponent: () => import('./pages/meter/meter-page.component') },
+  { path: 'toast', loadComponent: () => import('./pages/toast/toast-page.component') },
+];

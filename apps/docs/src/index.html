@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>@aspect-ui/angular — Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0; padding: 2rem;
+      color: #1a1a1a; background: #fafafa;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+    h1 + p { color: #666; margin: 0 0 1.5rem; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 0.75rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 0.25rem; }
+    section { margin-bottom: 1.5rem; }
+    .demo { padding: 1rem; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+    .demo.row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .demo.column { display: flex; flex-direction: column; gap: 0.5rem; }
+    pre { background: #f5f5f5; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
+    code { font-family: 'SF Mono', Menlo, Consolas, monospace; }
+
+    /* Demo component styles using data-* attribute selectors */
+    [aspectButton], [aspectToggle], [aspectCheckbox], [aspectSwitch],
+    [aspectRadioItem], [aspectDialogTrigger], [aspectDialogClose],
+    [aspectSelectTrigger] {
+      cursor: pointer; border: 1px solid #ccc; border-radius: 6px;
+      padding: 0.4rem 0.8rem; background: #fff; font: inherit;
+      transition: all 0.15s;
+    }
+    [aspectButton]:hover, [aspectToggle]:hover { background: #f0f0f0; }
+    [aspectButton][data-disabled], [aspectToggle][data-disabled] { opacity: 0.5; cursor: not-allowed; }
+    [aspectButton][data-loading] { opacity: 0.7; }
+
+    [aspectToggle][data-pressed] { background: #3b82f6; color: white; border-color: #3b82f6; }
+
+    [aspectCheckbox] {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border: 2px solid #ccc; border-radius: 4px;
+      background: #fff; cursor: pointer; padding: 0; flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    [aspectCheckbox][data-checked] { background: #3b82f6; border-color: #3b82f6; }
+    [aspectCheckbox][data-indeterminate] { background: #3b82f6; border-color: #3b82f6; }
+    [aspectCheckbox][data-disabled] { opacity: 0.5; cursor: not-allowed; }
+    [aspectCheckboxIndicator] { color: white; font-size: 0.75rem; line-height: 1; }
+    .checkbox-field { display: flex; align-items: center; gap: 0.5rem; }
+
+    [aspectSwitch] {
+      width: 44px; height: 24px; border-radius: 12px; padding: 2px;
+      background: #ccc; border: none; position: relative; cursor: pointer;
+    }
+    [aspectSwitch][data-checked] { background: #3b82f6; }
+    [aspectSwitchThumb] {
+      width: 20px; height: 20px; border-radius: 50%; background: white;
+      display: block; transition: transform 0.15s;
+    }
+    [aspectSwitch][data-checked] [aspectSwitchThumb] { transform: translateX(20px); }
+
+    /* Radio — button style (default, no indicator child) */
+    [aspectRadioItem] {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.6rem; margin-right: 0.25rem;
+      cursor: pointer; border: 1px solid #ccc; border-radius: 6px;
+      background: #fff; font: inherit; transition: all 0.15s;
+    }
+    [aspectRadioItem]:hover { background: #f0f0f0; }
+    [aspectRadioItem][data-checked] { background: #3b82f6; color: white; border-color: #3b82f6; }
+    [aspectRadioItem][data-disabled] { opacity: 0.5; cursor: not-allowed; }
+
+    /* Radio — circle style (when using indicator) */
+    .radio-field { display: flex; align-items: center; gap: 0.5rem; }
+    .radio-field [aspectRadioItem] {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 50%; padding: 0;
+      border: 2px solid #ccc; background: #fff; cursor: pointer;
+      transition: all 0.15s; margin: 0;
+    }
+    .radio-field [aspectRadioItem][data-checked] { border-color: #3b82f6; background: #fff; color: inherit; }
+    [aspectRadioIndicator] {
+      display: block; width: 10px; height: 10px; border-radius: 50%;
+      background: #3b82f6; transition: transform 0.15s;
+    }
+    [aspectRadioIndicator]:not([data-checked]) { transform: scale(0); }
+    [aspectRadioIndicator][data-checked] { transform: scale(1); }
+
+    [aspectAvatarGroup][data-orientation="horizontal"] { display: inline-flex; flex-direction: row-reverse; }
+    [aspectAvatarGroup][data-orientation="horizontal"] [aspectAvatarRoot] { margin-left: var(--aspect-avatar-spacing, -0.75rem); }
+    [aspectAvatarGroup][data-orientation="horizontal"] [aspectAvatarRoot]:last-child { margin-left: 0; }
+    [aspectAvatarGroup][data-orientation="vertical"] { display: inline-flex; flex-direction: column-reverse; }
+    [aspectAvatarGroup][data-orientation="vertical"] [aspectAvatarRoot] { margin-top: var(--aspect-avatar-spacing, -0.75rem); }
+    [aspectAvatarGroup][data-orientation="vertical"] [aspectAvatarRoot]:last-child { margin-top: 0; }
+    [aspectAvatarGroup] [aspectAvatarRoot] { border: 2px solid #fff; box-shadow: 0 0 0 0 transparent; }
+
+    [aspectAvatarRoot] { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: #e5e5e5; }
+    [aspectAvatarRoot] img { width: 100%; height: 100%; object-fit: cover; }
+    [aspectAvatarFallback] { font-weight: 600; font-size: 0.875rem; }
+
+    [aspectFormField] { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+    [aspectLabel] { font-weight: 500; font-size: 0.875rem; }
+    input[aspectInput] { border: 1px solid #ccc; border-radius: 6px; padding: 0.4rem 0.6rem; font: inherit; }
+    [aspectDescription] { font-size: 0.8rem; color: #666; }
+    [aspectError] { font-size: 0.8rem; color: #dc2626; }
+
+    [aspectSelectTrigger] { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 160px; }
+    [data-aspect-select-content] {
+      background: white; border: 1px solid #ccc; border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); min-width: 160px; z-index: 50;
+    }
+    [aspectSelectItem] {
+      padding: 0.4rem 0.8rem; cursor: pointer; outline: none;
+    }
+    [aspectSelectItem][data-active] { background: #f0f0f0; }
+    [aspectSelectItem][data-selected] { font-weight: 600; color: #3b82f6; }
+
+    [aspectDialogOverlay] {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100;
+    }
+    [aspectDialogContent] {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: white; border-radius: 8px; padding: 1.5rem; z-index: 101;
+      min-width: 320px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    [aspectDialogTitle] { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem; }
+    [aspectDialogDescription] { color: #666; margin-bottom: 1rem; }
+    [aspectDialogClose] { margin-top: 1rem; }
+
+    [aspectAlertDialogOverlay] {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100;
+    }
+    [aspectAlertDialogContent] {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: white; border-radius: 8px; padding: 1.5rem; z-index: 101;
+      min-width: 360px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    [aspectAlertDialogTitle] { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem; }
+    [aspectAlertDialogDescription] { color: #666; margin-bottom: 0; }
+
+    [data-aspect-popover] {
+      background: #fff; border: 1px solid #e5e5e5; border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 50;
+    }
+    .popover-body { padding: 0.75rem 1rem; }
+
+    [data-aspect-menu] {
+      background: #fff; border: 1px solid #e5e5e5; border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12); min-width: 160px; z-index: 50;
+      padding: 0.25rem;
+    }
+    [aspectMenuItem] {
+      padding: 0.4rem 0.75rem; cursor: pointer; outline: none;
+      border-radius: 4px; font-size: 0.9rem;
+    }
+    [aspectMenuItem]:hover, [aspectMenuItem][data-active] { background: #f0f0f0; }
+    [aspectMenuItem][data-disabled] { opacity: 0.5; cursor: not-allowed; }
+    [aspectMenuItem][data-disabled]:hover { background: transparent; }
+    [aspectMenuSeparator] { height: 1px; background: #e5e5e5; margin: 0.25rem 0; }
+    [aspectMenuLabel] { padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    [data-aspect-tooltip] {
+      background: #1a1a1a; color: #fff; padding: 0.35rem 0.6rem;
+      border-radius: 4px; font-size: 0.8rem; z-index: 200;
+      pointer-events: auto; white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    [aspectSeparator] { background: #e5e5e5; border: none; }
+    [aspectSeparator][data-orientation="horizontal"] { height: 1px; width: 100%; margin: 0.5rem 0; }
+    [aspectSeparator][data-orientation="vertical"] { width: 1px; align-self: stretch; margin: 0 0.5rem; }
+
+    /* Slider — horizontal */
+    [aspectSlider][data-orientation="horizontal"] { position: relative; width: 100%; padding: 0.5rem 0; touch-action: none; }
+    [aspectSliderTrack][data-orientation="horizontal"] {
+      position: relative; height: 6px; width: 100%; border-radius: 3px;
+      background: #e5e5e5; cursor: pointer;
+    }
+    [aspectSliderRange][data-orientation="horizontal"] {
+      position: absolute; height: 100%; border-radius: 3px; background: #3b82f6;
+    }
+    [aspectSliderThumb][data-orientation="horizontal"],
+    [aspectSliderThumb]:not([data-orientation]) {
+      position: absolute; top: 50%; width: 18px; height: 18px;
+      border-radius: 50%; background: #fff; border: 2px solid #3b82f6;
+      transform: translate(-50%, -50%); cursor: grab; outline: none;
+      transition: box-shadow 0.15s;
+    }
+    [aspectSliderThumb]:focus-visible { box-shadow: 0 0 0 3px rgba(59,130,246,0.3); }
+
+    /* Slider — vertical */
+    [aspectSlider][data-orientation="vertical"] { position: relative; height: 150px; width: 2rem; display: flex; justify-content: center; touch-action: none; }
+    [aspectSliderTrack][data-orientation="vertical"] {
+      position: relative; width: 6px; height: 100%; border-radius: 3px;
+      background: #e5e5e5; cursor: pointer;
+    }
+    [aspectSliderRange][data-orientation="vertical"] {
+      position: absolute; bottom: 0; width: 100%; border-radius: 3px; background: #3b82f6;
+    }
+    [aspectSliderThumb][data-orientation="vertical"] {
+      position: absolute; left: 50%; width: 18px; height: 18px;
+      border-radius: 50%; background: #fff; border: 2px solid #3b82f6;
+      transform: translate(-50%, 50%); cursor: grab; outline: none;
+      transition: box-shadow 0.15s;
+    }
+
+    /* Slider — disabled */
+    [aspectSlider][data-disabled] { opacity: 0.5; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
